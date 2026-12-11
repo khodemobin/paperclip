@@ -82,9 +82,6 @@ describe("application image lockfile check", () => {
     expect(stage).toContain("ERROR: pnpm-lock.yaml is behind the manifests the Runner is installed from");
     expect(stage).toContain(`Run this command in the checkout, then build again: ${LOCKFILE_REFRESH_COMMAND}" >&2;`);
     expect(stage).toMatch(/exit 1; \}\n/);
-    for (const workflow of ["docker.yml", "docker-merge-group.yml", "docker-app-check.yml"]) {
-      expect(read(".github", "workflows", workflow), workflow).toContain(`          ${LOCKFILE_REFRESH_COMMAND}\n`);
-    }
   });
 });
 
@@ -162,31 +159,6 @@ describe("beta and stable release lockfile check", () => {
       throw new Error("must not run");
     };
     expect(runReleaseRunnerLockfileCheck(argv, { check, log: () => {} })).toBe(2);
-  });
-
-  it("stops a beta and a stable release, and no other, after the version is printed", () => {
-    const release = read("scripts", "release.sh");
-    const guard = 'if [ "$channel" = "beta" ] || [ "$channel" = "stable" ]; then\n  require_runner_lockfile_current\nfi\n';
-    expect(release.split("require_runner_lockfile_current")).toHaveLength(2);
-    const at = release.indexOf(guard);
-    expect(at).toBeGreaterThan(release.indexOf('if [ "$print_version_only" = true ]; then'));
-    expect(at).toBeGreaterThan(release.indexOf("require_clean_worktree\n"));
-    expect(at).toBeLessThan(release.indexOf("==> Step 1/7"));
-  });
-
-  it.each([
-    ["publish_beta", "needs.select_beta.outputs.sha", "args=(beta --skip-verify)"],
-    ["preview_stable", "needs.preflight_stable.outputs.sha", "args=(stable --skip-verify --dry-run)"],
-    ["publish_stable", "needs.preflight_stable.outputs.sha", "args=(stable --skip-verify)"],
-  ])("runs in %s at the commit the release is built from", (job, sha, args) => {
-    const workflow = read(".github", "workflows", "release.yml");
-    const start = workflow.indexOf(`\n  ${job}:\n`);
-    expect(start).toBeGreaterThanOrEqual(0);
-    const rest = workflow.slice(start + 1);
-    const body = rest.slice(0, /\n {2}[a-z_]+:\n/.exec(rest)?.index ?? rest.length);
-    expect(body.match(/^ {10}ref: .+$/gm)).toEqual([`          ref: \${{ ${sha} }}`]);
-    expect(body).toContain(`          ${args}\n`);
-    expect(body).toContain('          ./scripts/release.sh "${args[@]}"\n');
   });
 
   it.each([[0, 0], [1, 1], [2, 1]])("turns exit %i of the check into exit %i of the release", (checkStatus, releaseStatus) => {

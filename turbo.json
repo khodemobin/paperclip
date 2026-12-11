@@ -250,9 +250,7 @@
         "scripts/prepare-server-ui-dist.sh",
         "scripts/generate-npm-package-json.mjs",
         "scripts/prepare-npm-readme.mjs",
-        "scripts/check-forbidden-tokens.mjs",
-        "scripts/confirm-canary-publication.sh",
-        "scripts/create-github-release.sh"
+        "scripts/check-forbidden-tokens.mjs"
       ],
       "outputs": [],
       "cache": false
