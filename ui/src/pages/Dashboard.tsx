@@ -369,7 +369,7 @@ export function Dashboard() {
           title="All agents in this organization are paused — nothing will run."
           actions={
             <Button variant="ghost" size="sm" asChild>
-              <Link to="/agents">Review agents</Link>
+              <Link to="/agents">بررسی عامل‌ها</Link>
             </Button>
           }
         >
@@ -533,7 +533,7 @@ export function Dashboard() {
               </h3>
               {recentIssues.length === 0 ? (
                 <Card className="block p-4">
-                  <p className="text-sm text-muted-foreground">No tasks yet.</p>
+                  <p className="text-sm text-muted-foreground">هنوز کاری ثبت نشده است.</p>
                 </Card>
               ) : (
                 designSandbox ? <Card className="block overflow-hidden py-0">
