@@ -57,7 +57,7 @@ function AgentChatPickerResults({ agents, onSelect, onComplete, loading, error, 
       await onSelect(agent, request.signal);
       if (mounted.current) onComplete();
     } catch (error) {
-      setSelectionError(error instanceof Error ? error.message : "Couldn’t open chat. Try again.");
+      setSelectionError(error instanceof Error ? error.message : "گفت‌وگو باز نشد. دوباره تلاش کنید.");
     } finally {
       setOpeningId(null);
     }
@@ -78,15 +78,15 @@ function AgentChatPickerResults({ agents, onSelect, onComplete, loading, error, 
           {onRetry && <Button variant="outline" size="sm" onClick={onRetry}>Retry</Button>}
         </div>
       ) : loading ? (
-        <p role="status" className="p-4 text-sm text-muted-foreground">Loading agents…</p>
+        <p role="status" className="p-4 text-sm text-muted-foreground">در حال بارگذاری عامل‌ها…</p>
       ) : (
         <CommandList>
           <CommandEmpty>
             <div className="flex flex-col items-center gap-2 px-4">
               <span>{agents.length ? `No agents match “${search}”` : "No agents yet."}</span>
               {agents.length ? <>
-                <span className="text-xs text-muted-foreground">Try another name or role.</span>
-                <Button variant="ghost" size="sm" onClick={() => setSearch("")}>Clear search</Button>
+                <span className="text-xs text-muted-foreground">نام یا نقش دیگری را جست‌وجو کنید.</span>
+                <Button variant="ghost" size="sm" onClick={() => setSearch("")}>پاک‌کردن جست‌وجو</Button>
               </> : <span className="text-xs text-muted-foreground">Create an agent from the Agents page to start chatting.</span>}
             </div>
           </CommandEmpty>

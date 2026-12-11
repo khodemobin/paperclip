@@ -76,7 +76,7 @@ function documentKeyLabel(key: string) {
 }
 
 const EMPTY_VIEW_TEXT: Record<AttentionPersonalView, string> = {
-  mine: "You're caught up.",
+  mine: "موردی برای رسیدگی ندارید.",
   unassigned: "No cards need an owner.",
   company: "No company alerts right now.",
   archived: "Nothing archived. Cards you archive or snooze for yourself show here.",
@@ -272,7 +272,7 @@ export function CoordinatorNeedsYou() {
   const assigneeOptions = useMemo(() => {
     const people = [...userLabelMap].filter(([id]) => id !== userId).sort(([, a], [, b]) => a.localeCompare(b));
     return [
-      { value: "me" as CoordinatorAssignee, label: "Assigned to you" },
+      { value: "me" as CoordinatorAssignee, label: "واگذارشده به شما" },
       ...(mayOpenEveryone ? [{ value: "all" as CoordinatorAssignee, label: "All assignees" }, ...people.map(([id, name]) => ({ value: `user:${id}` as CoordinatorAssignee, label: name }))] : []),
       { value: "unassigned" as CoordinatorAssignee, label: "No owner yet" },
       { value: "company" as CoordinatorAssignee, label: "Company alerts" },
@@ -302,7 +302,7 @@ export function CoordinatorNeedsYou() {
   useEffect(() => {
     if (isMobile && reviewPanelOpen && reviewTabs.tabs.length === 0) setReviewPanelOpen(false);
   }, [isMobile, reviewPanelOpen, reviewTabs.tabs.length]);
-  useEffect(() => { setBreadcrumbs([{ label: "Inbox" }]); }, [setBreadcrumbs]);
+  useEffect(() => { setBreadcrumbs([{ label: "صندوق ورودی" }]); }, [setBreadcrumbs]);
   useEffect(() => {
     setSettling([]); setReviewPanelOpen(false); resetReviewTabs({ tabs: [], activeTabId: null }); setNow(Date.now()); closePanel();
     return closePanel;
@@ -469,20 +469,20 @@ export function CoordinatorNeedsYou() {
   return <LayoutGroup id="coordinator-decisions"><section className="coordinator-needs-you w-full space-y-6" aria-label="Inbox">
     {archivedView ? <div className="flex items-center gap-2"><Button variant="ghost" size="icon-sm" aria-label="Back to Needs You" onClick={() => setView(null)}><ArrowLeft className="size-4" /></Button><h1 className="text-2xl font-medium">Archived</h1></div> : null}
     <div data-canonical-toolbar="inbox" className="design-page-toolbar" role="toolbar" aria-label="Decisions controls">
-      <ToolbarSearch query={query} onQueryChange={setQuery} label="Search decisions" placeholder="Search…" />
+      <ToolbarSearch query={query} onQueryChange={setQuery} label="جست‌وجوی تصمیم‌ها" placeholder="جست‌وجو…" />
       <div className="design-toolbar-actions">
         <InboxFilter label="Filter decisions by agent" heading="Agents" value={agentFilter} onChange={chooseAgent}
-          defaultLabel={agentFilter ? undefined : "By agents"}
+          defaultLabel={agentFilter ? undefined : "بر اساس عامل"}
           options={[{ value: "", label: "All agents" }, ...(agentQuery.data ?? []).map(agent => ({ value: agent.id, label: agent.name }))]} />
         <InboxFilter label="Filter decisions by project" heading="Projects" value={projectFilter} onChange={chooseProject}
-          defaultLabel={projectFilter ? undefined : "By projects"}
+          defaultLabel={projectFilter ? undefined : "بر اساس پروژه"}
           options={[{ value: "", label: "All projects" }, ...projects.map(([value, label]) => ({ value, label }))]} />
         {!waitingOpen && assignee && <InboxFilter label="Filter decisions by assignee" heading="Assigned to" value={assignee} onChange={chooseAssignee}
           disabled={awaitingEveryone}
           options={assignee.startsWith("user:") && !assigneeOptions.some(option => option.value === assignee)
             ? [...assigneeOptions, { value: assignee, label: "Someone else" }] : assigneeOptions} />}
         <InboxFilter<NeedsYouGroup> label="Group decisions" heading="Group by" value={groupBy} onChange={next => keepToolbar({ groupBy: next })}
-          options={[{ value: "type", label: "By type" }, { value: "task", label: "By task" }, { value: "agent", label: "By agent" },
+          options={[{ value: "type", label: "بر اساس نوع" }, { value: "task", label: "بر اساس کار" }, { value: "agent", label: "بر اساس عامل" },
             { value: "project", label: "By project" }, { value: "none", label: "No grouping" }]} />
         <DropdownMenu>
           <DropdownMenuTrigger asChild><Button variant="ghost" size="sm" data-attention-view-menu>View<ChevronDown className="size-4" /></Button></DropdownMenuTrigger>
@@ -506,7 +506,7 @@ export function CoordinatorNeedsYou() {
     {!feedWaiting && feedView.kind !== "error" && currentItems.length === 0 && (
       staleItems.length || snoozedItems.length
         ? <p className="py-8 text-center text-sm text-muted-foreground">{staleItems.length ? "No current cards. Stale cards are below." : "No archived cards. Snoozed cards are below."}</p>
-        : <EmptyState placement="upper" message={pendingItems.length ? "No open decisions match these filters." : waitingOpen ? "Nothing is waiting." : view === "mine" && feed.data?.waitingCount ? `You’re caught up. ${feed.data.waitingCount} ${feed.data.waitingCount === 1 ? "item is" : "items are"} waiting.` : EMPTY_VIEW_TEXT[view]} />
+        : <EmptyState placement="upper" message={pendingItems.length ? "تصمیم بازی با این فیلترها پیدا نشد." : waitingOpen ? "موردی در انتظار نیست." : view === "mine" && feed.data?.waitingCount ? `You’re caught up. ${feed.data.waitingCount} ${feed.data.waitingCount === 1 ? "item is" : "items are"} waiting.` : EMPTY_VIEW_TEXT[view]} />
     )}
     {groups.map(([label, items], index) => <div key={label} className="space-y-3" role={groupBy === "type" ? "group" : undefined} aria-label={groupBy === "type" ? NEEDS_YOU_SECTIONS[label as NeedsYouSection].title : undefined}>
       {groupBy === "type" ? index > 0 ? sectionHeading(label as NeedsYouSection) : null : label ? <h2 className="text-sm font-medium text-muted-foreground">{label}</h2> : null}

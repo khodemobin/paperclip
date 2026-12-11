@@ -141,15 +141,15 @@ export const PLUGIN_CATEGORY_ORDER = ["productivity", "developer", "communicatio
 export type PluginCategoryId = (typeof PLUGIN_CATEGORY_ORDER)[number];
 
 export const PLUGIN_CATEGORIES: Record<PluginCategoryId, { label: string; icon: LucideIcon }> = {
-  productivity: { label: "Productivity", icon: SquareCheck },
-  developer: { label: "Developer tools", icon: Code },
-  communication: { label: "Communication", icon: MessageCircle },
-  ai: { label: "AI models & agents", icon: Bot },
-  data: { label: "Data", icon: Database },
-  analytics: { label: "Analytics", icon: BarChart3 },
-  content: { label: "Content", icon: FileText },
-  commerce: { label: "Commerce", icon: ShoppingBag },
-  other: { label: "Other", icon: LayoutGrid },
+  productivity: { label: "بهره‌وری", icon: SquareCheck },
+  developer: { label: "ابزارهای توسعه", icon: Code },
+  communication: { label: "ارتباطات", icon: MessageCircle },
+  ai: { label: "مدل‌ها و عامل‌های هوش مصنوعی", icon: Bot },
+  data: { label: "داده", icon: Database },
+  analytics: { label: "تحلیل", icon: BarChart3 },
+  content: { label: "محتوا", icon: FileText },
+  commerce: { label: "تجارت", icon: ShoppingBag },
+  other: { label: "سایر", icon: LayoutGrid },
 };
 
 export const pluginCategoryId = (categories: readonly string[] | undefined): PluginCategoryId => {

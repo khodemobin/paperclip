@@ -59,14 +59,14 @@ export const TASK_VIEW_GROUPS: TaskViewGroup[] = [
       { key: "blocked", label: "Blocked", surface: "inbox", inboxTab: "blocked", hint: "Blocked tasks, grouped by blocker" },
       { key: "recent", label: "Recent", surface: "inbox", inboxTab: "recent", hint: "Everything you touched lately" },
       { key: "everything", label: "Everything", surface: "inbox", inboxTab: "all", hint: "Tasks, approvals, failed runs and join requests" },
-      { key: "archived", label: "Archived", surface: "issues", statuses: [], hint: "Tasks archived for you" },
+      { key: "archived", label: "بایگانی", surface: "issues", statuses: [], hint: "Tasks archived for you" },
     ],
   },
   {
     label: "Organization",
     views: [
       { key: "needs_attention", label: "Needs attention", surface: "issues", statuses: [], hint: "Tasks with pending decisions", coordinatorOnly: true },
-      { key: "all", label: "All tasks", surface: "issues", statuses: [], hint: "Every task in the organization" },
+      { key: "all", label: "همهٔ کارها", surface: "issues", statuses: [], hint: "Every task in the organization" },
       { key: "active", label: "Active", surface: "issues", statuses: ["todo", "in_progress", "monitoring", "in_review", "blocked"], hint: "Open tasks, running or not" },
       { key: "backlog", label: "Backlog", surface: "issues", statuses: ["backlog"], hint: "Not started yet" },
       { key: "done", label: "Done", surface: "issues", statuses: ["done", "cancelled"], hint: "Completed and cancelled" },

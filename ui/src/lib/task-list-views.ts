@@ -4,7 +4,7 @@ export const taskListViews = [
   { value: "inbox", label: "Mine" },
   { value: "unread", label: "Unread" },
   { value: "blocked", label: "Needs attention" },
-  { value: "all", label: "All tasks" },
+  { value: "all", label: "همهٔ کارها" },
 ] as const;
 
 export type TaskListView = typeof taskListViews[number]["value"];

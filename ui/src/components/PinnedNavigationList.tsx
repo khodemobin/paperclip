@@ -42,7 +42,7 @@ function PinnedItem({ item, userId, onUnpin }: { item: PinnedNavigationItem; use
     {handle}
   </div>;
   return <SortablePinnedRow id={item.key} label={item.label} className="relative"
-    handleClassName="right-3 size-7" handleIconClassName="size-3.5">
+    handleClassName="end-3 size-7" handleIconClassName="size-3.5">
     {handle => {
       if (item.project) {
         return <SidebarProjectTasks project={item.project} userId={userId} className={rowClassName}
