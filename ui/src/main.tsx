@@ -2,6 +2,7 @@ import { VoiceCallProvider } from "./components/voice/VoiceCallProvider";
 import { useAccountIdentity } from "./api/companies-query";
 import * as React from "react";
 import { StrictMode, useEffect } from "react";
+import { Direction } from "radix-ui";
 import * as ReactDOM from "react-dom";
 import { BrowserRouter } from "@/lib/router";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -131,42 +132,44 @@ if (!rootElement) throw new Error("Paperclip root element is missing");
 
 getOrCreatePaperclipReactRoot(window, rootElement).render(
   <StrictMode>
-    <AppErrorBoundary>
-      <QueryClientProvider client={queryClient}>
-        <SentryGate />
-        <ProductAnalyticsGate />
-        <ThemeProvider>
-          <BrowserRouter>
-            <CompanyProvider>
-              <ReplayWorkContentVisibility />
-              <EditorAutocompleteProvider>
-                <ToastProvider>
-                  <MutationErrorToastBridge />
-                  <PrimaryAgentProvider>
-                  <LiveUpdatesProvider>
-                    <TooltipProvider>
-                      <CompanyAwareBreadcrumbProvider>
-                        <SidebarProvider>
-                          <PanelProvider>
-                            <PluginLauncherProvider>
-                              <DialogProvider>
-                                <TaskCancellationProvider>
-                                <DesignSandboxProvider><CompanyVoiceCalls><CompanyLinkPreviews><App /></CompanyLinkPreviews></CompanyVoiceCalls></DesignSandboxProvider>
-                                </TaskCancellationProvider>
-                              </DialogProvider>
-                            </PluginLauncherProvider>
-                          </PanelProvider>
-                        </SidebarProvider>
-                      </CompanyAwareBreadcrumbProvider>
-                    </TooltipProvider>
-                  </LiveUpdatesProvider>
-                  </PrimaryAgentProvider>
-                </ToastProvider>
-              </EditorAutocompleteProvider>
-            </CompanyProvider>
-          </BrowserRouter>
-        </ThemeProvider>
-      </QueryClientProvider>
-    </AppErrorBoundary>
+    <Direction.Provider dir="rtl">
+      <AppErrorBoundary>
+        <QueryClientProvider client={queryClient}>
+          <SentryGate />
+          <ProductAnalyticsGate />
+          <ThemeProvider>
+            <BrowserRouter>
+              <CompanyProvider>
+                <ReplayWorkContentVisibility />
+                <EditorAutocompleteProvider>
+                  <ToastProvider>
+                    <MutationErrorToastBridge />
+                    <PrimaryAgentProvider>
+                    <LiveUpdatesProvider>
+                      <TooltipProvider>
+                        <CompanyAwareBreadcrumbProvider>
+                          <SidebarProvider>
+                            <PanelProvider>
+                              <PluginLauncherProvider>
+                                <DialogProvider>
+                                  <TaskCancellationProvider>
+                                  <DesignSandboxProvider><CompanyVoiceCalls><CompanyLinkPreviews><App /></CompanyLinkPreviews></CompanyVoiceCalls></DesignSandboxProvider>
+                                  </TaskCancellationProvider>
+                                </DialogProvider>
+                              </PluginLauncherProvider>
+                            </PanelProvider>
+                          </SidebarProvider>
+                        </CompanyAwareBreadcrumbProvider>
+                      </TooltipProvider>
+                    </LiveUpdatesProvider>
+                    </PrimaryAgentProvider>
+                  </ToastProvider>
+                </EditorAutocompleteProvider>
+              </CompanyProvider>
+            </BrowserRouter>
+          </ThemeProvider>
+        </QueryClientProvider>
+      </AppErrorBoundary>
+    </Direction.Provider>
   </StrictMode>
 );

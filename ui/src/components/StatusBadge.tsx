@@ -17,10 +17,30 @@ function scStyle(cssVar: string): CSSProperties {
   return { "--sc": `var(${cssVar})` } as CSSProperties;
 }
 
-/** "in_review" → "In review" (sentence case). */
-function sentenceCaseStatus(status: string): string {
-  const s = status.replace(/_/g, " ");
-  return s.charAt(0).toUpperCase() + s.slice(1);
+const persianStatuses = new Map([
+  ["backlog", "در صف"],
+  ["todo", "آمادهٔ انجام"],
+  ["in progress", "در حال انجام"],
+  ["in review", "در حال بازبینی"],
+  ["done", "انجام‌شده"],
+  ["completed", "تکمیل‌شده"],
+  ["blocked", "متوقف‌شده"],
+  ["cancelled", "لغوشده"],
+  ["idle", "آماده"],
+  ["running", "در حال اجرا"],
+  ["paused", "مکث‌شده"],
+  ["error", "خطا"],
+  ["failed", "ناموفق"],
+  ["succeeded", "موفق"],
+  ["pending", "در انتظار"],
+  ["pending approval", "در انتظار تأیید"],
+  ["approved", "تأییدشده"],
+  ["rejected", "ردشده"],
+]);
+
+function displayStatus(status: string): string {
+  const words = status.replace(/[_-]/g, " ");
+  return persianStatuses.get(words.toLowerCase()) ?? words;
 }
 
 /**
@@ -37,7 +57,7 @@ export function StatusBadge({ status, label, className }: { status: string; labe
         className
       )}
     >
-      {label ?? status.replace(/[_-]/g, " ")}
+      {label ?? displayStatus(status)}
     </span>
   );
 }
@@ -55,7 +75,7 @@ export function AgentStatusBadge({ status }: { status: string }) {
       className="status-chip inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium leading-none whitespace-nowrap shrink-0"
       style={scStyle(cssVar)}
     >
-      {label.replace(/_/g, " ")}
+      {displayStatus(label)}
     </span>
   );
 }
@@ -98,7 +118,7 @@ export function IssueStatusBadge(props: TaskStatusPresentationInput) {
       title={ariaLabel === label ? undefined : ariaLabel}
     >
       <StatusGlyph status={glyphStatus} size="sm" />
-      {sentenceCaseStatus(label.toLowerCase())}
+      {displayStatus(label)}
     </span>
   );
 }
