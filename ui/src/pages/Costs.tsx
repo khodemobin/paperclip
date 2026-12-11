@@ -239,7 +239,7 @@ export function Costs({
   } = useDateRange();
 
   useEffect(() => {
-    if (!embedded) setBreadcrumbs([{ label: "Costs" }]);
+    if (!embedded) setBreadcrumbs([{ label: "هزینه‌ها" }]);
   }, [embedded, setBreadcrumbs]);
 
   useEffect(() => {
@@ -662,9 +662,9 @@ export function Costs({
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
               {embedded ? (
-                <h2 className="text-lg font-semibold text-foreground">Costs</h2>
+                <h2 className="text-lg font-semibold text-foreground">هزینه‌ها</h2>
               ) : (
-                <h1 className="text-3xl font-semibold tracking-tight">Costs</h1>
+                <h1 className="text-3xl font-semibold tracking-tight">هزینه‌ها</h1>
               )}
             </div>
 
@@ -784,12 +784,12 @@ export function Costs({
         {!lockTab ? (
           <div className="max-w-full overflow-x-auto pb-2">
             <TabsList variant="line" className="justify-start">
-              <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="overview">نمای کلی</TabsTrigger>
               {!hideBudgetsTab ? <TabsTrigger value="budgets">Budgets</TabsTrigger> : null}
               <TabsTrigger value="providers">Providers</TabsTrigger>
               <TabsTrigger value="billers">Billers</TabsTrigger>
               <TabsTrigger value="finance">Finance</TabsTrigger>
-              <TabsTrigger value="decisions">Decisions</TabsTrigger>
+              <TabsTrigger value="decisions">تصمیم‌ها</TabsTrigger>
               {!hideFastResponsesTab ? <TabsTrigger value="fast-responses">Fast responses</TabsTrigger> : null}
             </TabsList>
           </div>

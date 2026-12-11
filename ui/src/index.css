@@ -6468,3 +6468,32 @@ html:has(.design-proposal-theme) .agent-markdown-name-field [data-slot="input"],
     will-change: auto;
   }
 }
+
+@font-face {
+  font-family: Vazir;
+  src: url("./assets/fonts/Vazir-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Vazir;
+  src: url("./assets/fonts/Vazir-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+html[lang="fa"] {
+  --font-sans: Vazir, "InterVariable", ui-sans-serif, system-ui, sans-serif;
+}
+
+[dir="rtl"] :is(pre, code, kbd, samp, input[type="url"], input[type="email"], input[type="password"], [role="log"]) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] pre {
+  text-align: start;
+}

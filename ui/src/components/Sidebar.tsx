@@ -128,13 +128,13 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
 
   const tasksPrefetchHandlers = useInboxMinePrefetchHandlers(selectedCompanyId, { target: "issues" });
   const inboxPrefetchHandlers = useInboxMinePrefetchHandlers(selectedCompanyId, { target: "inbox" });
-  const chatItem = <SidebarNavItem to="/chats" label="Chat" icon={MessageCircle} badge={unreadChatCount} badgeLabel="unread chats" />;
+  const chatItem = <SidebarNavItem to="/chats" label="گفت‌وگو" icon={MessageCircle} badge={unreadChatCount} badgeLabel="گفت‌وگوی خوانده‌نشده" />;
   // Combined Inbox + Task List: Inbox is a view inside Tasks, so the
   // unread/failed-run badge rides on Tasks.
   const tasksItem = combinedInboxTasks ? (
     <SidebarNavItem
       to="/issues"
-      label="Tasks"
+      label="کارها"
       icon={CircleCheck}
       badge={inboxBadge.inbox}
       badgeLabel="unread"
@@ -143,12 +143,12 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
       linkHandlers={tasksPrefetchHandlers}
     />
   ) : (
-    <SidebarNavItem to="/issues" label="Tasks" icon={CircleCheck} />
+    <SidebarNavItem to="/issues" label="کارها" icon={CircleCheck} />
   );
   const inboxItem = !combinedInboxTasks ? (
     <SidebarNavItem
       to="/inbox"
-      label="Inbox"
+      label="صندوق ورودی"
       icon={Inbox}
       badge={inboxBadge.inbox}
       badgeLabel="unread"
@@ -158,7 +158,7 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
     />
   ) : null;
   // The classic dashboard. With Responsibilities as home that page takes the "Dashboard" name and this row is not shown.
-  const dashboardItem = <SidebarNavItem to="/dashboard" label="Dashboard" icon={LayoutDashboard} liveCount={liveRunCount} />;
+  const dashboardItem = <SidebarNavItem to="/dashboard" label="داشبورد" icon={LayoutDashboard} liveCount={liveRunCount} />;
 
   const pluginContext = {
     companyId: selectedCompanyId,
@@ -171,7 +171,7 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
         "w-full h-full min-h-0 flex flex-col",
         streamlinedUiEnabled
           ? primarySidebarStyles.surface
-          : "border-r border-border bg-background",
+          : "border-e border-border bg-background",
       )}
     >
       {/* Top bar: company name, aligned with top sections and borderless.
@@ -192,12 +192,12 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
             className="flex items-center gap-2.5 mx-2 rounded-lg px-2 py-1.5 pointer-coarse:py-1 text-(length:--text-compact) font-medium text-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
           >
             <SquarePen className="h-4 w-4 shrink-0" />
-            <span className="truncate">New Task</span>
+            <span className="truncate">کار جدید</span>
           </button>
-          <SidebarNavItem to="/search" label="Search" icon={Search} />
+          <SidebarNavItem to="/search" label="جست‌وجو" icon={Search} />
           {responsibilitiesHome ? (
             <>
-              <SidebarNavItem to="/responsibilities" label="Dashboard" icon={Compass} />
+              <SidebarNavItem to="/responsibilities" label="داشبورد" icon={Compass} />
               {agentChatEnabled ? chatItem : null}
               {tasksItem}
               {inboxItem}
@@ -212,21 +212,21 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
           {showDecisions ? (
             <SidebarNavItem
               to="/decisions"
-              label="Decisions"
+              label="تصمیم‌ها"
               icon={ListChecks}
               badge={attentionCount}
               badgeLabel="decisions"
             />
           ) : null}
           {showStatusCards ? (
-            <SidebarNavItem to="/status" label="Status" icon={LayoutGrid} textBadge="beta" />
+            <SidebarNavItem to="/status" label="وضعیت" icon={LayoutGrid} textBadge="beta" />
           ) : null}
           {conferenceRoomChatEnabled ? (
-            <SidebarNavItem to="/board-chat" label="Conference Room" icon={MessagesSquare} />
+            <SidebarNavItem to="/board-chat" label="اتاق جلسه" icon={MessagesSquare} />
           ) : null}
         </div>
 
-        <SidebarSection label="Work" collapsible={{ open: workOpen, onOpenChange: setWorkOpen }}>
+        <SidebarSection label="کار" collapsible={{ open: workOpen, onOpenChange: setWorkOpen }}>
           {/* Agent Chat: Chat leads the Work group as a single row — the
               agents you talk to live in the Chat surface's own secondary rail
               (ChatContextualSidebar), not in the primary nav. */}
@@ -238,17 +238,17 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
           )}
           {streamlinedUiEnabled ? (
             <>
-              <SidebarNavItem to="/projects" label="Projects" icon={FolderOpen} />
+              <SidebarNavItem to="/projects" label="پروژه‌ها" icon={FolderOpen} />
               <SidebarStarredProjects />
             </>
           ) : null}
-          <SidebarNavItem to="/routines" label="Routines" icon={Repeat} />
-          <SidebarNavItem to="/artifacts" label="Artifacts" icon={Package} />
+          <SidebarNavItem to="/routines" label="کارهای دوره‌ای" icon={Repeat} />
+          <SidebarNavItem to="/artifacts" label="خروجی‌ها" icon={Package} />
           {showCases ? (
-            <SidebarNavItem to="/cases" label="Cases" icon={Layers} textBadge="beta" />
+            <SidebarNavItem to="/cases" label="پرونده‌ها" icon={Layers} textBadge="beta" />
           ) : null}
           {showGoalsLink ? (
-            <SidebarNavItem to="/goals" label="Goals" icon={Target} />
+            <SidebarNavItem to="/goals" label="اهداف" icon={Target} />
           ) : goalsLinkPending ? (
             <div
               data-testid="sidebar-goals-placeholder"
@@ -257,7 +257,7 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
             />
           ) : null}
           {showWorkspacesLink ? (
-            <SidebarNavItem to="/workspaces" label="Workspaces" icon={GitBranch} />
+            <SidebarNavItem to="/workspaces" label="فضاهای کاری" icon={GitBranch} />
           ) : null}
           <PluginSlotOutlet
             slotTypes={["sidebar"]}
@@ -276,13 +276,13 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
 
         {streamlinedUiEnabled ? (
           <SidebarSection
-            label="Org"
+            label="سازمان"
             collapsible={{ open: organizationOpen, onOpenChange: setOrganizationOpen }}
           >
-            <SidebarNavItem to="/agents" label="Agents" icon={Users} />
-            <SidebarNavItem to="/skills" label="Skills" icon={Boxes} />
-            <SidebarNavItem to="/apps" label="Plugins" icon={Unplug} />
-            <SidebarNavItem to="/activity" label="Audit" icon={History} />
+            <SidebarNavItem to="/agents" label="عامل‌ها" icon={Users} />
+            <SidebarNavItem to="/skills" label="مهارت‌ها" icon={Boxes} />
+            <SidebarNavItem to="/apps" label="افزونه‌ها" icon={Unplug} />
+            <SidebarNavItem to="/activity" label="گزارش ممیزی" icon={History} />
           </SidebarSection>
         ) : null}
 
@@ -295,16 +295,16 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
             <SidebarProjects />
             <SidebarAgents />
             <SidebarSection
-              label="Organization"
+              label="سازمان"
               collapsible={{ open: organizationOpen, onOpenChange: setOrganizationOpen }}
             >
-              <SidebarNavItem to="/org" label="Org" icon={Network} />
-              <SidebarNavItem to="/apps" label="Plugins" icon={Unplug} />
-              <SidebarNavItem to="/timeline" label="Timeline" icon={GanttChartSquare} />
-              <SidebarNavItem to="/costs" label="Costs" icon={DollarSign} />
-              <SidebarNavItem to="/activity" label="Activity" icon={History} />
-              <SidebarNavItem to="/activity/commentary" label="Commentary" icon={History} />
-              <SidebarNavItem to="/company/settings" label="Settings" icon={Settings} />
+              <SidebarNavItem to="/org" label="سازمان" icon={Network} />
+              <SidebarNavItem to="/apps" label="افزونه‌ها" icon={Unplug} />
+              <SidebarNavItem to="/timeline" label="خط زمانی" icon={GanttChartSquare} />
+              <SidebarNavItem to="/costs" label="هزینه‌ها" icon={DollarSign} />
+              <SidebarNavItem to="/activity" label="فعالیت‌ها" icon={History} />
+              <SidebarNavItem to="/activity/commentary" label="گزارش اجرا" icon={History} />
+              <SidebarNavItem to="/company/settings" label="تنظیمات" icon={Settings} />
             </SidebarSection>
           </>
         )}

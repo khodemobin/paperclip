@@ -18,7 +18,7 @@ export function Goals() {
   const { setBreadcrumbs } = useBreadcrumbs();
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Goals" }]);
+    setBreadcrumbs([{ label: "اهداف" }]);
   }, [setBreadcrumbs]);
 
   const goalsQuery = useQuery({

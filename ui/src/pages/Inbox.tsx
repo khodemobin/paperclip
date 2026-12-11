@@ -3038,7 +3038,7 @@ function StreamlinedInbox({
                       </DialogHeader>
                       <DialogFooter>
                         <Button variant="outline" onClick={() => setShowMarkAllReadConfirm(false)}>
-                          Cancel
+                          لغو
                         </Button>
                         <Button
                           onClick={() => {

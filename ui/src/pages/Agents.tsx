@@ -327,7 +327,7 @@ export function Agents({ initialView = "list" }: { initialView?: AgentsView } = 
   }, [agents, environmentsById, environmentCapabilities, instanceSettings?.defaultEnvironmentId]);
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Agents" }]);
+    setBreadcrumbs([{ label: "عامل‌ها" }]);
   }, [setBreadcrumbs]);
 
   useEffect(() => {
@@ -483,7 +483,7 @@ export function Agents({ initialView = "list" }: { initialView?: AgentsView } = 
                     onClick={() => navigate(`/chats/${agentRouteRef(agent)}`)}
                   >
                     <MessagesSquare className="size-3.5" aria-hidden />
-                    Chat
+                    گفت‌وگو
                   </button>
                 </TooltipTrigger>
                 <TooltipContent>chat with this agent</TooltipContent>

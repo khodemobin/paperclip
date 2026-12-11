@@ -429,7 +429,8 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
   useEffect(() => {
     if (!isMobile) return;
 
-    const EDGE_ZONE = 30; // px from left edge to start open-swipe
+    const EDGE_ZONE = 30; // px from the leading edge to start open-swipe
+    const rtl = document.documentElement.dir === "rtl";
     const MIN_DISTANCE = 50; // minimum horizontal swipe distance
     const MAX_VERTICAL = 75; // max vertical drift before we ignore
 
@@ -444,18 +445,20 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
 
     const onTouchEnd = (e: TouchEvent) => {
       const t = e.changedTouches[0]!;
-      const dx = t.clientX - startX;
+      const physicalDx = t.clientX - startX;
+      const dx = rtl ? -physicalDx : physicalDx;
+      const distanceFromEdge = rtl ? window.innerWidth - startX : startX;
       const dy = Math.abs(t.clientY - startY);
 
       if (dy > MAX_VERTICAL) return; // vertical scroll, ignore
 
-      // Swipe right from left edge → open
-      if (!sidebarOpen && startX < EDGE_ZONE && dx > MIN_DISTANCE) {
+      // Swipe from the leading edge toward the content.
+      if (!sidebarOpen && distanceFromEdge < EDGE_ZONE && dx > MIN_DISTANCE) {
         setSidebarOpen(true);
         return;
       }
 
-      // Swipe left when open → close
+      // Swipe back toward the leading edge to close.
       if (sidebarOpen && dx < -MIN_DISTANCE) {
         setSidebarOpen(false);
       }
@@ -556,7 +559,7 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
       >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-(--z-200) focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-(--z-200) focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         Skip to Main Content
       </a>
@@ -696,7 +699,7 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
           data-slot="mobile-drawer-backdrop"
           className="fixed inset-0 z-40 bg-black/50"
           onClick={() => setSidebarOpen(false)}
-          aria-label="Close sidebar"
+          aria-label="بستن نوار کناری"
         />
       )}
       {isMobile ? (
@@ -705,14 +708,14 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
           data-mobile-drawer="true"
           inert={!sidebarOpen}
           className={cn(
-            "fixed inset-y-0 left-0 z-50 flex flex-col overflow-hidden bg-background pt-(--sz-safe-top) transition-transform duration-100 ease-out",
-            sidebarOpen ? "translate-x-0" : "-translate-x-full",
+            "fixed inset-y-0 start-0 z-50 flex flex-col overflow-hidden bg-background pt-(--sz-safe-top) transition-transform duration-100 ease-out",
+            sidebarOpen ? "translate-x-0" : "-translate-x-full rtl:translate-x-full",
           )}
         >
           {hasSecondarySidebar ? (
             <div
               data-slot="mobile-drawer-switcher"
-              className="flex w-60 shrink-0 items-center gap-1 border-b border-r border-border bg-muted p-2"
+              className="flex w-60 shrink-0 items-center gap-1 border-b border-e border-border bg-muted p-2"
             >
               <button
                 type="button"
@@ -726,9 +729,9 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
                 )}
               >
                 {mobileDrawerPane === "contextual" ? (
-                  <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <ArrowLeft className="h-3.5 w-3.5 shrink-0 rtl:rotate-180" aria-hidden="true" />
                 ) : null}
-                <span className="truncate">Workspace</span>
+                <span className="truncate">فضای کاری</span>
               </button>
               <button
                 type="button"

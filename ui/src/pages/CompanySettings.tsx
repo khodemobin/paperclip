@@ -244,7 +244,7 @@ export function CompanySettings() {
   useEffect(() => {
     setBreadcrumbs([
       { label: selectedCompany?.name ?? "Company", href: "/dashboard" },
-      { label: "Settings" }
+      { label: "تنظیمات" }
     ]);
   }, [setBreadcrumbs, selectedCompany?.name]);
 
@@ -404,7 +404,7 @@ export function CompanySettings() {
       <div className="max-w-2xl space-y-4" data-testid="company-settings-decisions-section">
         <div className="space-y-1">
           <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-            Decisions
+            تصمیم‌ها
           </div>
           <p className="text-xs text-muted-foreground">
             Each owner saves as soon as you choose it.

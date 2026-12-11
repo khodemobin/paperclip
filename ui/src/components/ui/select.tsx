@@ -73,7 +73,7 @@ export function SelectPopover({
             }
           }}
           className={cn(selectTriggerClassName, "w-full min-w-0", className)}>
-          <span className="min-w-0 truncate text-left">{displayValue ?? selected?.label ?? (value || placeholder)}</span>
+          <span className="min-w-0 truncate text-start">{displayValue ?? selected?.label ?? (value || placeholder)}</span>
           <ChevronDownIcon className="size-4 opacity-50" />
         </button>
       </PopoverTrigger>
@@ -114,7 +114,7 @@ export function SelectPopover({
 
 export function SelectPopoverItem({ selected, className, ...props }: React.ComponentProps<"button"> & { selected?: boolean }) {
   return <button {...props} type="button" role="option" aria-selected={selected ?? false}
-    className={cn("flex w-full items-center justify-between gap-2 rounded px-2 py-1.5 text-left text-sm outline-none hover:bg-accent/50 focus-visible:bg-accent disabled:cursor-not-allowed disabled:opacity-40", selected && "bg-accent", className)} />;
+    className={cn("flex w-full items-center justify-between gap-2 rounded px-2 py-1.5 text-start text-sm outline-none hover:bg-accent/50 focus-visible:bg-accent disabled:cursor-not-allowed disabled:opacity-40", selected && "bg-accent", className)} />;
 }
 
 function Select({
@@ -227,7 +227,7 @@ function SelectItem({
     >
       <span
         data-slot="select-item-indicator"
-        className="absolute right-2 flex size-3.5 items-center justify-center"
+        className="absolute end-2 flex size-3.5 items-center justify-center"
       >
         <SelectPrimitive.ItemIndicator>
           <CheckIcon className="size-4" />

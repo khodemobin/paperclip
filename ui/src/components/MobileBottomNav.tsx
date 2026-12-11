@@ -46,7 +46,7 @@ type MobileNavItem = MobileNavLinkItem | MobileNavActionItem;
 
 function chatTab(unread: number): MobileNavLinkItem {
   return {
-    type: "link", to: "/chats", label: "Chat", icon: MessageCircle, badge: unread,
+    type: "link", to: "/chats", label: "گفت‌وگو", icon: MessageCircle, badge: unread,
     ariaLabel: unread > 0 ? `Chat, ${unread} unread conversation${unread === 1 ? "" : "s"}` : undefined,
   };
 }
@@ -74,38 +74,38 @@ export function MobileBottomNav({ visible }: MobileBottomNavProps) {
   const items = useMemo<MobileNavItem[]>(
     () => coordinatorWorkspaceEnabled ? [
       ...(responsibilitiesHome
-        ? [{ type: "link", to: homePath, label: "Home", icon: House } as MobileNavItem]
+        ? [{ type: "link", to: homePath, label: "خانه", icon: House } as MobileNavItem]
         : []),
       chatTab(unreadChats),
-      { type: "link", to: "/issues", label: "Tasks", icon: CircleCheck },
-      { type: "link", to: "/decisions", label: "Inbox", icon: Inbox, badge: attentionCount },
-      { type: "action", label: "New task", icon: SquarePen, onClick: () => openNewIssue() },
+      { type: "link", to: "/issues", label: "کارها", icon: CircleCheck },
+      { type: "link", to: "/decisions", label: "صندوق ورودی", icon: Inbox, badge: attentionCount },
+      { type: "action", label: "کار جدید", icon: SquarePen, onClick: () => openNewIssue() },
     ] : !agentChatEnabled && !combinedInboxTasksEnabled ? [
-      { type: "link", to: homePath, label: "Home", icon: House },
-      { type: "link", to: "/issues", label: "Tasks", icon: CircleCheck },
-      { type: "action", label: "New Task", icon: SquarePen, onClick: () => openNewIssue() },
-      { type: "link", to: "/agents/all", label: "Agents", icon: Users },
+      { type: "link", to: homePath, label: "خانه", icon: House },
+      { type: "link", to: "/issues", label: "کارها", icon: CircleCheck },
+      { type: "action", label: "کار جدید", icon: SquarePen, onClick: () => openNewIssue() },
+      { type: "link", to: "/agents/all", label: "عامل‌ها", icon: Users },
       {
         type: "link",
         to: "/inbox",
-        label: "Inbox",
+        label: "صندوق ورودی",
         icon: Inbox,
         badge: inboxBadge.inbox,
       },
     ] : [
-      { type: "link", to: homePath, label: "Home", icon: House },
+      { type: "link", to: homePath, label: "خانه", icon: House },
       ...(agentChatEnabled ? [chatTab(unreadChats)] : []),
-      { type: "action", label: "New Task", icon: SquarePen, onClick: () => openNewIssue() },
+      { type: "action", label: "کار جدید", icon: SquarePen, onClick: () => openNewIssue() },
       {
         type: "link",
         to: "/issues",
-        label: "Tasks",
+        label: "کارها",
         icon: CircleCheck,
         badge: combinedInboxTasksEnabled ? inboxBadge.inbox : undefined,
       },
-      { type: "link", to: "/agents/all", label: "Agents", icon: Users },
+      { type: "link", to: "/agents/all", label: "عامل‌ها", icon: Users },
       ...(!combinedInboxTasksEnabled
-        ? [{ type: "link", to: "/inbox", label: "Inbox", icon: Inbox, badge: inboxBadge.inbox } as MobileNavItem]
+        ? [{ type: "link", to: "/inbox", label: "صندوق ورودی", icon: Inbox, badge: inboxBadge.inbox } as MobileNavItem]
         : []),
     ],
     [unreadChats, openNewIssue, inboxBadge.inbox, agentChatEnabled, combinedInboxTasksEnabled, coordinatorWorkspaceEnabled, attentionCount, homePath, responsibilitiesHome],
@@ -170,7 +170,7 @@ export function MobileBottomNav({ visible }: MobileBottomNavProps) {
                       <Badge
                         variant="ghost"
                         data-slot="mobile-nav-badge"
-                        className="pointer-events-none absolute -top-1.5 left-3 min-w-4 bg-primary px-1 py-0.5 text-(length:--text-nano) leading-none tabular-nums text-primary-foreground"
+                        className="pointer-events-none absolute -top-1.5 start-3 min-w-4 bg-primary px-1 py-0.5 text-(length:--text-nano) leading-none tabular-nums text-primary-foreground"
                       >
                         {item.badge > 99 ? "99+" : item.badge}
                       </Badge>
