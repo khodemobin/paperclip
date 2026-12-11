@@ -154,19 +154,19 @@ export function Projects() {
         <EmptyState
           icon={Hexagon}
           graphic={<ArtifactEmptyGraphic stack />}
-          message="No projects yet."
-          action="Create project"
+          message="هنوز پروژه‌ای وجود ندارد."
+          action="ایجاد پروژه"
           hideActionIcon
           onAction={openNewProject}
         />
       )}
 
-      {projects.length > 0 && sortedProjects.length === 0 && <p className="text-sm text-muted-foreground">No projects match your search.</p>}
+      {projects.length > 0 && sortedProjects.length === 0 && <p className="text-sm text-muted-foreground">پروژه‌ای مطابق جست‌وجو پیدا نشد.</p>}
 
       {sortedProjects.length > 0 && (
         <div className="space-y-6">
           {([
-            ["My Projects", groupedProjects.mine],
+            ["پروژه‌های من", groupedProjects.mine],
             ["Other Projects", groupedProjects.other],
           ] as const).map(([label, sectionProjects]) => {
             if (sectionProjects.length === 0) return null;
@@ -176,7 +176,7 @@ export function Projects() {
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm font-medium">{label}</h2>
                   <span className="text-xs text-muted-foreground">
-                    {sectionProjects.length} project{sectionProjects.length === 1 ? "" : "s"}
+                    {formatNumber(sectionProjects.length)} پروژه
                   </span>
                 </div>
                 <Card className="block py-0 overflow-hidden divide-y divide-border">

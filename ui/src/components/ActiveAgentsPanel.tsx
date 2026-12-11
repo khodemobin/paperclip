@@ -55,7 +55,7 @@ export function ActiveAgentsPanel({
   cardLimit = DASHBOARD_RUN_CARD_LIMIT,
   gridClassName,
   cardClassName,
-  emptyMessage = "No recent agent runs.",
+  emptyMessage = "عامل‌ها اخیراً اجرایی نداشته‌اند.",
   queryScope = "dashboard",
   showMoreLink = true,
   showTranscripts = false,

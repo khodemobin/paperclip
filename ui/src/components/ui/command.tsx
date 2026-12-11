@@ -31,8 +31,8 @@ function Command({
 }
 
 function CommandDialog({
-  title = "Command Palette",
-  description = "Search for a command to run...",
+  title = "منوی فرمان‌ها",
+  description = "فرمان موردنظر را جست‌وجو کنید…",
   children,
   className,
   showCloseButton = true,

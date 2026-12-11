@@ -111,7 +111,8 @@ export function SidebarShell({
     (event: PointerEvent<HTMLDivElement>) => {
       if (!dragState.current) return;
 
-      const nextWidth = dragState.current.startWidth + event.clientX - dragState.current.startX;
+      const direction = getComputedStyle(event.currentTarget).direction === "rtl" ? -1 : 1;
+      const nextWidth = dragState.current.startWidth + direction * (event.clientX - dragState.current.startX);
       const clamped = clampSidebarWidth(nextWidth);
       widthRef.current = clamped;
       setWidth(clamped);
@@ -132,12 +133,13 @@ export function SidebarShell({
       if (!canResize) return;
       const currentWidth = resetting ? shellRef.current!.getBoundingClientRect().width : width;
 
+      const direction = getComputedStyle(event.currentTarget).direction === "rtl" ? -1 : 1;
       if (event.key === "ArrowLeft") {
         event.preventDefault();
-        commitWidth(currentWidth - SIDEBAR_WIDTH_STEP);
+        commitWidth(currentWidth - direction * SIDEBAR_WIDTH_STEP);
       } else if (event.key === "ArrowRight") {
         event.preventDefault();
-        commitWidth(currentWidth + SIDEBAR_WIDTH_STEP);
+        commitWidth(currentWidth + direction * SIDEBAR_WIDTH_STEP);
       } else if (event.key === "Home") {
         event.preventDefault();
         commitWidth(MIN_SIDEBAR_WIDTH);
@@ -153,7 +155,7 @@ export function SidebarShell({
     <div ref={shellRef} className={cn("sidebar-shell relative h-full shrink-0", className)} style={sidebarStyle}
       data-width-resetting={resetting && canResize && !isResizing || undefined} onTransitionEnd={onResetTransitionEnd}>
       <div
-        className="sidebar-shell-panel absolute inset-y-0 left-0 flex flex-col overflow-hidden z-0"
+        className="sidebar-shell-panel absolute inset-y-0 start-0 flex flex-col overflow-hidden z-0"
         style={sidebarStyle}
       >
         {children}
@@ -161,7 +163,7 @@ export function SidebarShell({
       {canResize ? (
         <div
           role="separator"
-          aria-label="Resize sidebar"
+          aria-label="تغییر اندازهٔ نوار کناری"
           aria-orientation="vertical"
           aria-valuemin={MIN_SIDEBAR_WIDTH}
           aria-valuemax={MAX_SIDEBAR_WIDTH}
@@ -169,7 +171,7 @@ export function SidebarShell({
           tabIndex={0}
           data-dragging={isResizing ? "" : undefined}
           className="pane-resize-handle group absolute inset-y-0 z-20 cursor-col-resize touch-none outline-none"
-          style={{ right: -4, width: 8 }}
+          style={{ insetInlineEnd: -4, width: 8 }}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={endResize}

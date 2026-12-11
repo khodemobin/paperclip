@@ -14,7 +14,7 @@ interface NavigationPinButtonProps {
 export function NavigationPinButton({ pinKey, label, pins, className }: NavigationPinButtonProps) {
   const pinned = pins.keys.has(pinKey);
   const Icon = pinned ? PinOff : Pin;
-  const action = `${pinned ? "Unpin" : "Pin"} ${label}`;
+  const action = `${pinned ? "برداشتن سنجاق" : "سنجاق‌کردن"} ${label}`;
 
   return (
     <button
